@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-BASE=${buildout:directory}
+BASE=${buildout:buildout-root}
 I18N=$BASE/bin/i18ndude
 
 PROJECT_SRC=$BASE/src/senaite/starter
