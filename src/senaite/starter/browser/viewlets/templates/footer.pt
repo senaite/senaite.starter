@@ -1,24 +1,89 @@
 <footer i18n:domain="senaite.core"
         id="senaite-footer">
 
-  <div class="row">
-    <div class="col-md-12">
-      <hr/>
-      <!-- footer portlets -->
-      <div tal:on-error="nothing" tal:replace="structure view/render_footer_portlets" />
-      <div class="float-left">
-        RIDING BYTES GmbH
-        <abbr title="Copyright">&copy;</abbr> 2024
-      </div>
-      <div class="float-right">
-        <ul class="nav nav-pills">
-          <!-- <li><a class="nav-link" href="https://www.senaite.com" title="Visit the Website" target="_blank"><i class="fas fa-globe"></i></a></li> -->
-          <!-- <li><a class="nav-link" href="https://www.senaite.com/docs/quickstart.html" title="Browse the Docs" target="_blank"><i class="fas fa-book"></i></a></li> -->
-          <!-- <li><a class="nav-link" href="https://github.com/senaite/senaite.lims" title="Browse the code on GitHub" target="_blank"><i class="fa fa-code-branch"></i></a></li> -->
-          <!-- <li><a class="nav-link" href="https://twitter.com/senaitelims" title="Spread the word on Twitter" target="_blank"><i class="fa fa-hashtag"></i></a></li> -->
-          <!-- <li><a class="nav-link" href="https://gitter.im/senaite" title="Talk with us on Gitter" target="_blank"><i class="fas fa-comments"></i></a></li> -->
-        </ul>
-      </div>
+  <style>
+    #senaite-footer .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+      margin-top: 2rem;
+      padding: 0.9rem 0 1.2rem;
+      border-top: 1px solid #dee2e6;
+      font-size: 0.85rem;
+      color: #6c757d;
+    }
+    #senaite-footer .site-footer a {
+      color: inherit;
+    }
+    #senaite-footer .site-footer a:hover {
+      color: #343a40;
+      text-decoration: none;
+    }
+    #senaite-footer .copyright abbr {
+      text-decoration: none;
+      border-bottom: 0;
+      cursor: default;
+    }
+    #senaite-footer .lab-name {
+      color: #343a40;
+      font-weight: 600;
+    }
+    #senaite-footer .powered-by {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    #senaite-footer .powered-by ul {
+      display: flex;
+      gap: 0.75rem;
+      margin: 0;
+      padding: 0 0 0 0.9rem;
+      list-style: none;
+      border-left: 1px solid #dee2e6;
+    }
+  </style>
+
+  <!-- footer portlets -->
+  <div tal:on-error="nothing" tal:replace="structure view/render_footer_portlets" />
+
+  <div class="site-footer">
+
+    <div class="copyright">
+      <abbr title="Copyright"
+            i18n:attributes="title title_copyright;">&copy;</abbr>
+      <span tal:replace="view/year">2026</span>
+      <a class="lab-name"
+         tal:condition="view/lab_url"
+         tal:attributes="href view/lab_url"
+         tal:content="view/lab_name"
+         target="_blank"
+         rel="noopener">Laboratory</a>
+      <span class="lab-name"
+            tal:condition="not:view/lab_url"
+            tal:content="view/lab_name">Laboratory</span>
     </div>
+
+    <div class="powered-by">
+      <span>
+        Powered by
+        <a href="https://www.senaite.com"
+           target="_blank"
+           rel="noopener">SENAITE LIMS</a>
+      </span>
+      <ul>
+        <li tal:repeat="link view/links">
+          <a tal:attributes="href link/url;
+                             title link/title;
+                             aria-label link/title"
+             target="_blank"
+             rel="noopener">
+            <i tal:attributes="class link/icon"></i>
+          </a>
+        </li>
+      </ul>
+    </div>
+
   </div>
 </footer>
