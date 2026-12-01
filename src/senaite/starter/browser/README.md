@@ -100,39 +100,52 @@ The template will be called in the `__call__` method and rendered directly in HT
 
 ## Viewlets
 
-A browser viewlet is implemented as a subclass of `plone.app.layout.viewlets.ViewletBase`:
+A browser viewlet is implemented as a subclass of `plone.app.layout.viewlets.ViewletBase`.
+The footer viewlet of this package shows the name of the laboratory from the
+setup, linked to its web address when one is set, and the SENAITE links:
 
 ``` python title="footer.py"
-from plone.app.layout.viewlets.common import FooterViewlet as Base
-from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
-
-
 class FooterViewlet(Base):
     index = ViewPageTemplateFile("templates/footer.pt")
+
+    def update(self):
+        super(FooterViewlet, self).update()
+        laboratory = get_laboratory()
+        self.lab_name = get_lab_name(laboratory)
+        self.lab_url = get_lab_url(laboratory)
+        self.links = LINKS
 ```
 
-The template will be called in the `__call__` method and rendered directly in HTML by the server.
+`get_laboratory` looks in the `setup` folder first, where the laboratory lives
+since SENAITE 2.7, and falls back to `bika_setup`. Without a laboratory name
+the footer shows the site title. `LINKS` holds the icon links on the right.
+
+The template will be called in the `__call__` method and rendered directly in
+HTML by the server. Its styles sit in a `<style>` block at the top of the
+template, so the footer needs no extra resource registration:
 
 ``` xml title="templates/footer.pt"
-<footer i18n:domain="senaite.core"
-        id="senaite-footer">
-
-  <div class="row">
-    <div class="col-md-12">
-      <hr/>
-      <!-- footer portlets -->
-      <div tal:on-error="nothing" tal:replace="structure view/render_footer_portlets" />
-      <div class="float-left">
-        RIDING BYTES GmbH
-        <abbr title="Copyright">&copy;</abbr> 2024
-      </div>
-      <div class="float-right">
-        <ul class="nav nav-pills">
-          <li><a class="nav-link" href="https://www.senaite.com" title="Visit the Website" target="_blank"><i class="fas fa-globe"></i></a></li>
-        </ul>
-      </div>
-    </div>
+<div class="site-footer">
+  <div class="copyright">
+    <abbr title="Copyright">&copy;</abbr>
+    <span tal:replace="view/year">2026</span>
+    <a class="lab-name"
+       tal:condition="view/lab_url"
+       tal:attributes="href view/lab_url"
+       tal:content="view/lab_name">Laboratory</a>
+    <span class="lab-name"
+          tal:condition="not:view/lab_url"
+          tal:content="view/lab_name">Laboratory</span>
   </div>
-</footer>
-
+  <div class="powered-by">
+    <span>Powered by <a href="https://www.senaite.com">SENAITE LIMS</a></span>
+    <ul>
+      <li tal:repeat="link view/links">
+        <a tal:attributes="href link/url; title link/title">
+          <i tal:attributes="class link/icon"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
 ```
