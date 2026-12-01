@@ -87,7 +87,9 @@ language and act as the "View" in an [Model–view–controller (MVC)](https://e
 
 Each report is divided into multiple sections that are located in the
 `templates` folder, e.g. `templates/header.pt`, `templates/summary.pt`,
-`templates/footer.pt` etc.:
+`templates/footer.pt` etc. The templates are copies of the ones in
+SENAITE IMPRESS 2.x; the results section renders the summary of each
+sample itself:
 
 
 ``` xml
@@ -111,10 +113,7 @@ Each report is divided into multiple sections that are located in the
   <!-- REPORT ALERTS -->
   <tal:t replace="structure python:view.render_alerts(context, **options)" />
 
-  <!-- REPORT SUMMARY -->
-  <tal:t replace="structure python:view.render_summary(context, **options)" />
-
-  <!-- REPORT RESULTS -->
+  <!-- REPORT RESULTS (including the summary of each sample) -->
   <tal:t replace="structure python:view.render_results(context, **options)" />
 
   <!-- RESULTS INTERPRETATION -->
@@ -126,11 +125,11 @@ Each report is divided into multiple sections that are located in the
   <!-- REPORT ATTACHMENTS -->
   <tal:t replace="structure python:view.render_attachments(context, **options)" />
 
+  <!-- REPORT LEGEND AND STATEMENTS -->
+  <tal:t replace="structure python:view.render_discreeter(context, **options)" />
+
   <!-- REPORT SIGNATURES -->
   <tal:t replace="structure python:view.render_signatures(context, **options)" />
-
-  <!-- REPORT DISCREETER -->
-  <tal:t replace="structure python:view.render_discreeter(context, **options)" />
 
   <!-- REPORT FOOTER -->
   <tal:t replace="structure python:view.render_footer(context, **options)" />

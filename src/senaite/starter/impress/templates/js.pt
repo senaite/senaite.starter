@@ -1,4 +1,4 @@
-<tal:t i18n:domain="senaite.impress">
+<tal:t i18n:domain="senaite.starter">
   <script type="text/javascript">
    console.info("######################################################################");
    window.options = "<tal:t replace='options'/>";
