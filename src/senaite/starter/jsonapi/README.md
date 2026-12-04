@@ -19,13 +19,15 @@ senaite.starter.jsonapi
 
 ## Version Route
 
-The custom version route returns the `version`, `date`, `license` and
-`copyright` of your custom JSON API:
+The custom version route returns the `version`, `license` and
+`copyright` of your custom JSON API. The version is the one of the
+installed package, so it follows `setup.py`:
 
 ``` python
+>>> from senaite.starter.jsonapi.version import get_version
 >>> response = self.get_json("senaite.starter/version")
->>> response.get("version")
-u'1.0.0'
+>>> response.get("version") == get_version()
+True
 
 ```
 
