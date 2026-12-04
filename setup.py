@@ -17,9 +17,10 @@ with open(join(dirname(__file__), "docs", "CHANGES.md")) as f:
 setup(
     name="senaite.starter",
     version=version,
-    description="An installable SENAITE LIMS extension for individual customization purposes",
+    description="An installable SENAITE LIMS extension for individual "
+                "customization purposes",
     long_description=long_description,
-    long_description_content_type='text/markdown',
+    long_description_content_type="text/markdown",
     classifiers=[
         "Framework :: Plone",
         "Framework :: Zope2",
@@ -30,7 +31,7 @@ setup(
     keywords=["senaite", "lims"],
     author="Ramon Bartl",
     author_email="rb@ridingbytes.com",
-    url="ridingbytes/senaite.starter",
+    url="https://github.com/senaite/senaite.starter",
     license="GPLv2",
     packages=find_packages("src"),
     package_dir={"": "src"},
