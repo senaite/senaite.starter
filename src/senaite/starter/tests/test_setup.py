@@ -10,6 +10,7 @@ from zope.component import queryUtility
 from senaite.starter.content.sampletype import ISampleTypeSchemaExtender
 from senaite.starter.tests.base import SimpleTestCase
 from senaite.starter.interfaces import ISenaiteStarter
+from senaite.starter.jsonapi.version import get_version
 
 BEHAVIOR_ID = ISampleTypeSchemaExtender.__identifier__
 
@@ -44,7 +45,7 @@ class TestSetup(SimpleTestCase):
     def test_jsonapi_registered(self):
         endpoint = "senaite.starter/version"
         response = self.get_json(endpoint)
-        self.assertEquals(response.get("version"), "1.0.0")
+        self.assertEqual(response.get("version"), get_version())
 
 
 def test_suite():
