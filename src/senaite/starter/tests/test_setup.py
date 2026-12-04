@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 
+import unittest
+
 from bika.lims import api
 from plone.behavior.interfaces import IBehavior
 from Products.CMFPlone.utils import get_installer
@@ -48,8 +50,6 @@ class TestSetup(SimpleTestCase):
 
 
 def test_suite():
-    from unittest import TestSuite
-    from unittest import makeSuite
-    suite = TestSuite()
-    suite.addTest(makeSuite(TestSetup))
+    suite = unittest.TestSuite()
+    suite.addTest(unittest.makeSuite(TestSetup))
     return suite
