@@ -35,10 +35,11 @@ def setup_behaviors(portal):
         fti = pt.get(portal_type)
         if not hasattr(fti, "behaviors"):
             # Skip, type is not registered yet probably (AT2DX migration)
-            logger.warn("Behaviors is missing: {} [SKIP]".format(portal_type))
+            logger.warning(
+                "Behaviors is missing: {} [SKIP]".format(portal_type))
             continue
         fti_behaviors = fti.behaviors
-        additional = filter(lambda b: b not in fti_behaviors, behavior_ids)
+        additional = [b for b in behavior_ids if b not in fti_behaviors]
         if additional:
             fti_behaviors = list(fti_behaviors)
             fti_behaviors.extend(additional)
