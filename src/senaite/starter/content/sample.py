@@ -18,6 +18,9 @@ from senaite.starter.permissions import EditExtendedField
 
 class SampleSchemaExtender(object):
     """Extend Schema Fields for Samples
+
+    Not registered by default. See content/README.md for the adapter
+    that activates it.
     """
     layer = ISenaiteStarter
     implements(
@@ -55,12 +58,11 @@ class SampleSchemaExtender(object):
         # get the fields of the default schemata
         default = original["default"]
 
-        # move  Order Number before Batch
-        index = default.index("Batch")
-        # remove any existing field
+        # take the field out first, so that the index of the reference
+        # field is not shifted by it
         default.remove("ProductionBatchNumber")
-        # add the field below the reference index
-        default.insert(index - 1, "ProductionBatchNumber")
+        # put the field right before the Batch field
+        default.insert(default.index("Batch"), "ProductionBatchNumber")
 
         return original
 

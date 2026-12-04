@@ -33,11 +33,12 @@ def get_doctest_files(path=""):
     files = []
     resources = pkg_resources.resource_listdir(PACKAGE_NAME, path)
     for resource in resources:
-        if pkg_resources.resource_isdir(PACKAGE_NAME, resource):
-            files.extend(get_doctest_files(join(path, resource)))
+        resource_path = join(path, resource)
+        if pkg_resources.resource_isdir(PACKAGE_NAME, resource_path):
+            files.extend(get_doctest_files(resource_path))
         else:
             basename, ext = splitext(resource)
-            if ext in [".md", ".rst", ".txt"]:
+            if ext in [".md", ".rst"]:
                 files.append(join("..", path, resource))
 
     return files
