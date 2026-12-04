@@ -1,5 +1,4 @@
 include *.md
-include *.yml
 include *.cfg
 include *.txt
 recursive-include docs *

@@ -39,14 +39,12 @@ senaite.starter.impress
 SENAITE allows to register custom reports from an external package without the
 need to change the core codebase.
 
-!!! info
+> [!NOTE]
+> The current package ships already with a boilerplate for a multi- and a single report in the `reports` folder.
 
-    The current package ships already with a boilerplate for a multi- and a single report in the `reports` folder.
 
-
-!!! note
-
-    Remember to activate your custom reports via the [SENAITE Impress Controlpanel](http://localhost:8080/senaite/@@impress-controlpanel) after you installed this packgage in the [SENAITE Add-on Controlpanel](http://localhost:8080/senaite/prefs_install_products_form)
+> [!NOTE]
+> Remember to activate your custom reports via the [SENAITE Impress Controlpanel](http://localhost:8080/senaite/@@impress-controlpanel) after you installed this packgage in the [SENAITE Add-on Controlpanel](http://localhost:8080/senaite/prefs_install_products_form)
 
 
 ## Single vs. Multi Reports
