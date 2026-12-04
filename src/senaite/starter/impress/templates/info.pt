@@ -57,7 +57,7 @@
                 according to
                 <tal:block replace="python:laboratory.Accreditation or 'ISO/IEC 17025'" i18n:name="accreditation_standard"/>.
                 Accredited methods are marked with
-                <span class="symbol" i18n:name="symbol">★</span>.
+                <span class="symbol" i18n:name="symbol">&#9733;</span>.
               </span>
             </div>
           </td>
