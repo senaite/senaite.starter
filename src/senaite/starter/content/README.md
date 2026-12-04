@@ -15,6 +15,11 @@ a framework to create content types within the context of SENAITE.
     framework. Therefore, AT based schema extensions must be sooner or later be migrated as soon as the content type
     is migrated to Dexterity.
 
+The package ships this example in `content/sample.py`, but does not
+register it: a new add-on should not add a field to every sample
+unasked. Add the adapter below to `content/configure.zcml` to activate
+it. `ExtStringField` is defined in `content/__init__.py`.
+
 Custom fields for AT based contents such as `Analysis`, `AnalysisRequest`, `Client`, etc. are registered as an [adapter](https://zopecomponent.readthedocs.io/en/latest/narr.html#adapters) for the content interface, e.g.
 `IAnalysisRequest`, that provides `archetypes.schemaextender.interfaces.ISchemaExtender`:
 
@@ -42,12 +47,10 @@ Custom fields for AT based contents such as `Analysis`, `AnalysisRequest`, `Clie
     Please read the [adapter ZCML directive](https://zopecomponent.readthedocs.io/en/latest/zcml.html#adapter) for more details.
 
 ``` python title="sample.py"
-from archetypes.schemaextender.field import ExtensionField
 from archetypes.schemaextender.interfaces import IBrowserLayerAwareExtender
 from archetypes.schemaextender.interfaces import IOrderableSchemaExtender
 from archetypes.schemaextender.interfaces import ISchemaExtender
 from bika.lims.interfaces import IAnalysisRequest
-from Products.Archetypes.public import StringField
 from Products.Archetypes.atapi import StringWidget
 from Products.CMFCore.permissions import View
 from zope.component import adapts
@@ -57,11 +60,6 @@ from senaite.starter import messageFactory as _
 from senaite.starter.content import ExtStringField
 from senaite.starter.interfaces import ISenaiteStarter
 from senaite.starter.permissions import EditExtendedField
-
-
-class ExtStringField(ExtensionField, StringField):
-    """A general purpose extended string field
-    """
 
 
 class SampleSchemaExtender(object):
