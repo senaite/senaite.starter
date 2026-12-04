@@ -9,11 +9,10 @@ AT contents are based on [Products.Archetypes](https://github.com/plone/Products
 a framework to create content types within the context of SENAITE.
 
 
-!!! important
-
-    AT based contents are obsolete and refactored to the new [Dexterity](https://github.com/plone/plone.dexterity)
-    framework. Therefore, AT based schema extensions must be sooner or later be migrated as soon as the content type
-    is migrated to Dexterity.
+> [!IMPORTANT]
+> AT based contents are obsolete and refactored to the new [Dexterity](https://github.com/plone/plone.dexterity)
+> framework. Therefore, AT based schema extensions must be sooner or later be migrated as soon as the content type
+> is migrated to Dexterity.
 
 The package ships this example in `content/sample.py`, but does not
 register it: a new add-on should not add a field to every sample
@@ -23,7 +22,9 @@ it. `ExtStringField` is defined in `content/__init__.py`.
 Custom fields for AT based contents such as `Analysis`, `AnalysisRequest`, `Client`, etc. are registered as an [adapter](https://zopecomponent.readthedocs.io/en/latest/narr.html#adapters) for the content interface, e.g.
 `IAnalysisRequest`, that provides `archetypes.schemaextender.interfaces.ISchemaExtender`:
 
-``` xml title="configure.zcml"
+`configure.zcml`:
+
+``` xml
 <configure
     xmlns="http://namespaces.zope.org/zope"
     xmlns:plone="http://namespaces.plone.org/plone"
@@ -42,11 +43,12 @@ Custom fields for AT based contents such as `Analysis`, `AnalysisRequest`, `Clie
 - `name`: The adapter name for the schema extender
 - `provides`: The interface the adapter provides
 
-!!! tip
+> [!TIP]
+> Please read the [adapter ZCML directive](https://zopecomponent.readthedocs.io/en/latest/zcml.html#adapter) for more details.
 
-    Please read the [adapter ZCML directive](https://zopecomponent.readthedocs.io/en/latest/zcml.html#adapter) for more details.
+`sample.py`:
 
-``` python title="sample.py"
+``` python
 from archetypes.schemaextender.interfaces import IBrowserLayerAwareExtender
 from archetypes.schemaextender.interfaces import IOrderableSchemaExtender
 from archetypes.schemaextender.interfaces import ISchemaExtender
@@ -107,15 +109,16 @@ class SampleSchemaExtender(object):
 DX contents are based on [plone.dexterity](https://github.com/plone/plone.dexterity),
 a framework to create Python 3 compatible content types with the context of SENAITE.
 
-!!! note
-
-    Dexterity based contents are the new and preferred way to create future-proof SENAITE contents.
+> [!NOTE]
+> Dexterity based contents are the new and preferred way to create future-proof SENAITE contents.
 
 
 Custom fields for DX based contents such as `SamplePoint`, `SampleType`, `Profile`,
 etc. in SENAITE version 2.6 are registered as a [behavior](https://github.com/plone/plone.behavior?tab=readme-ov-file#usage) for the content interface, e.g. `senaite.core.interfaces.ISampleType`:
 
-``` xml title="configure.zcml"
+`configure.zcml`:
+
+``` xml
   <plone:behavior
       for="senaite.core.interfaces.ISampleType" 
       name="sampletype-extender"
@@ -126,12 +129,13 @@ etc. in SENAITE version 2.6 are registered as a [behavior](https://github.com/pl
       />
 ```
 
-!!! tip
+> [!TIP]
+> Please read the [ZCML Reference](https://github.com/plone/plone.behavior?tab=readme-ov-file#zcml-reference) for details how to use the `plone:behavior` directive.
 
-    Please read the [ZCML Reference](https://github.com/plone/plone.behavior?tab=readme-ov-file#zcml-reference) for details how to use the `plone:behavior` directive.
 
+`sampletype.py`:
 
-``` python title="sampletype.py"
+``` python
 from datetime import timedelta
 
 from AccessControl import ClassSecurityInfo
@@ -186,15 +190,16 @@ class SampleTypeSchemaExtender(object):
 ```
 
 
-!!! important
-
-    In order to activate the custom fields, the Factory Type Information (FTI) of the adapted content needs to be updated.
-    This can be done via the Zope Management Interface (ZMI), e.g. [http://localhost:8080/senaite/portal_types/SampleType/manage_propertiesForm](http://localhost:8080/senaite/portal_types/SampleType/manage_propertiesForm) or programmatically
-    
+> [!IMPORTANT]
+> In order to activate the custom fields, the Factory Type Information (FTI) of the adapted content needs to be updated.
+> This can be done via the Zope Management Interface (ZMI), e.g. [http://localhost:8080/senaite/portal_types/SampleType/manage_propertiesForm](http://localhost:8080/senaite/portal_types/SampleType/manage_propertiesForm) or programmatically
+>
     
 Registering a specific setuphandler in the root of the package that is executed on installation:
 
-``` xml title="configure.zcml"
+`configure.zcml`:
+
+``` xml
 <configure
     xmlns="http://namespaces.zope.org/zope"
     xmlns:five="http://namespaces.zope.org/five"
@@ -215,7 +220,9 @@ Registering a specific setuphandler in the root of the package that is executed 
 ```
 
 
-``` python title="setuphandlers.py"
+`setuphandlers.py`:
+
+``` python
 from bika.lims import api
 
 from senaite.starter import logger
@@ -262,9 +269,8 @@ def setup_behaviors(portal):
 ```
 
 
-!!! important
-
-    The import step is only executed once on the initial installation and can be only triggered again via the `portal_quickinstaller` tool in the Zope Management Interface (ZMI), e.g. [http://localhost:8080/senaite/portal_quickinstaller/manage_installProductsForm](http://localhost:8080/senaite/portal_quickinstaller/manage_installProductsForm)
+> [!IMPORTANT]
+> The import step is only executed once on the initial installation and can be only triggered again via the `portal_quickinstaller` tool in the Zope Management Interface (ZMI), e.g. [http://localhost:8080/senaite/portal_quickinstaller/manage_installProductsForm](http://localhost:8080/senaite/portal_quickinstaller/manage_installProductsForm)
 
 
 

@@ -1,5 +1,0 @@
-mkdocs
-mkdocs-simple-plugin
-mkdocs-material
-mkdocstrings
-mkdocs-pdf-export-plugin

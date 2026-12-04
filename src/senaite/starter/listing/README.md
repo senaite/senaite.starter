@@ -11,7 +11,9 @@ Listing tables in SENAITE inherit from [senaite.app.listing.view.ListingView](ht
 
 To extend custom columns of a specific listing view in SENAITE, the extended view and the underlying context need to be adapted to `ILisitngViewAdapter`:
 
-``` xml title="configure.zcml"
+`configure.zcml`:
+
+``` xml
 <configure
     xmlns="http://namespaces.zope.org/zope"
     xmlns:browser="http://namespaces.zope.org/browser">
@@ -30,14 +32,15 @@ To extend custom columns of a specific listing view in SENAITE, the extended vie
 - `provides`: The interface the adapter provides
 - `factory`: Defines the factory class responsible to create the adapter
 
-!!! tip
-
-    Please read the [subscriber ZCML directive](https://zopecomponent.readthedocs.io/en/latest/zcml.html#subscriber) for more details.
+> [!TIP]
+> Please read the [subscriber ZCML directive](https://zopecomponent.readthedocs.io/en/latest/zcml.html#subscriber) for more details.
 
 The additional columns depending on the workflow state can be injected in the adapters' `before_render` method and populated in `folder_item`:
 
 
-``` python title="sample_listing.py"
+`sample_listing.py`:
+
+``` python
 from bika.lims import api
 from bika.lims.utils import get_link
 from senaite.app.listing.interfaces import IListingView
@@ -79,19 +82,16 @@ class SampleListingViewAdapter(object):
 
 ```
 
-!!! note
-
-    The methods `before_render` and `folder_item` are the only ones called by the listing view
-
-
-!!! important
-
-    Please restart your SENAITE instance in order for the changes to take effect
+> [!NOTE]
+> The methods `before_render` and `folder_item` are the only ones called by the listing view
 
 
-!!! tip
+> [!IMPORTANT]
+> Please restart your SENAITE instance in order for the changes to take effect
 
-    Please press the "Reset Columns" button of the column configuration of the sample listing table if the column does not appear!
+
+> [!TIP]
+> Please press the "Reset Columns" button of the column configuration of the sample listing table if the column does not appear!
 
 
 ## Further Information and References

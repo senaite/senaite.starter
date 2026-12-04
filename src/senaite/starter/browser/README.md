@@ -7,7 +7,9 @@ The `browser` package holds all browser views and other UI related view componen
 
 A browser view is implemented as a subclass of `Products.Five.browser.BrowserView`:
 
-``` python title="myview.py"
+`myview.py`:
+
+``` python
 from Products.Five.browser import BrowserView
 
 class MyView(BrowserView):
@@ -23,7 +25,9 @@ class MyView(BrowserView):
 
 Afterwards, it must be registered as a callable endpoint for a specific context in the `configure.zcml`:
 
-``` xml title="configure.zcml"
+`configure.zcml`:
+
+``` xml
   <browser:page
       for="*"
       name="myview"
@@ -56,7 +60,9 @@ SENAITE site, e.g. the content area.
 
 So let us change the view class to render a page template instead:
 
-``` python title="myview.py"
+`myview.py`:
+
+``` python
 from Products.Five.browser import BrowserView
 from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
 
@@ -74,7 +80,9 @@ class MyView(BrowserView):
 
 The template will be called in the `__call__` method and rendered directly in HTML by the server.
 
-``` xml title="myview.pt"
+`myview.pt`:
+
+``` xml
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:tal="http://xml.zope.org/namespaces/tal"
       xmlns:metal="http://xml.zope.org/namespaces/metal"
@@ -104,7 +112,9 @@ A browser viewlet is implemented as a subclass of `plone.app.layout.viewlets.Vie
 The footer viewlet of this package shows the name of the laboratory from the
 setup, linked to its web address when one is set, and the SENAITE links:
 
-``` python title="footer.py"
+`footer.py`:
+
+``` python
 class FooterViewlet(Base):
     index = ViewPageTemplateFile("templates/footer.pt")
 
@@ -124,7 +134,9 @@ The template will be called in the `__call__` method and rendered directly in
 HTML by the server. Its styles sit in a `<style>` block at the top of the
 template, so the footer needs no extra resource registration:
 
-``` xml title="templates/footer.pt"
+`templates/footer.pt`:
+
+``` xml
 <div class="site-footer">
   <div class="copyright">
     <abbr title="Copyright">&copy;</abbr>

@@ -37,11 +37,10 @@ True
 Endpoints can be implemented as functions that take the parameters `context` and
 `request` and are decorated with the `@add_route` decorator.
 
-!!! info
-
-    You need to import your new route to hook your custom endpoint into the
-    SENAITE JSON API! Please check the `__init__.py` module on how this was done
-    for the `version` route.
+> [!NOTE]
+> You need to import your new route to hook your custom endpoint into the
+> SENAITE JSON API! Please check the `__init__.py` module on how this was done
+> for the `version` route.
 
 
 ### Custom JSON API route to fetch all samples belonging to a Client
