@@ -4,8 +4,9 @@ import doctest
 from os.path import join
 from os.path import splitext
 
+import unittest
+
 import pkg_resources
-import unittest2 as unittest
 from Testing import ZopeTestCase as ztc
 
 from .base import SimpleTestCase

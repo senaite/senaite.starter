@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 
 import json
+import unittest
 
 import transaction
-import unittest2 as unittest
 from plone.app.testing import PLONE_FIXTURE
 from plone.app.testing import TEST_USER_ID
 from plone.app.testing import TEST_USER_NAME
@@ -11,11 +11,10 @@ from plone.app.testing import TEST_USER_PASSWORD
 from plone.app.testing import FunctionalTesting
 from plone.app.testing import PloneSandboxLayer
 from plone.app.testing import applyProfile
-from plone.app.testing import quickInstallProduct
 from plone.app.testing import setRoles
 from plone.testing import zope
+from plone.testing.zope import Browser
 from senaite.jsonapi.v1 import BASE_URL as JSONAPI_BASE_URL
-from plone.testing.z2 import Browser
 
 
 class SimpleTestLayer(PloneSandboxLayer):
@@ -65,8 +64,6 @@ class SimpleTestLayer(PloneSandboxLayer):
         # Apply profiles
         applyProfile(portal, "senaite.core:default")
         applyProfile(portal, "senaite.starter:default")
-
-        quickInstallProduct(portal, "senaite.starter", reinstall=True)
         transaction.commit()
 
 
