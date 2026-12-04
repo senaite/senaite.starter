@@ -1,14 +1,29 @@
 #!/usr/bin/env bash
+#
+# Pull every git checkout below src/. Reports the checkouts whose pull
+# failed and exits non-zero if there were any.
+#
+# Note: collective.recipe.template treats every dollar-brace expression
+# as a buildout reference, so the shell code below avoids them.
 
-BASE=${buildout:directory}
-SRC=$BASE/src
+set -u
 
-cd $SRC
+SRC="${buildout:directory}/src"
+failed=""
 
-for d in `find $SRC -mindepth 1 -maxdepth 1 -type d`
-do
-    cd $d
-    echo -e "Current branch of repository $(basename $d): $(git rev-parse --abbrev-ref HEAD)"
-    git pull
-    cd ..
+for dir in "$SRC"/*; do
+    [ -d "$dir" ] || continue
+    name="$(basename "$dir")"
+    if [ ! -d "$dir/.git" ]; then
+        echo "$name is not a git checkout [SKIP]"
+        continue
+    fi
+    branch="$(git -C "$dir" rev-parse --abbrev-ref HEAD)"
+    echo "Current branch of repository $name: $branch"
+    git -C "$dir" pull || failed="$failed $name"
 done
+
+if [ -n "$failed" ]; then
+    echo "Pull failed for:$failed" >&2
+    exit 1
+fi
