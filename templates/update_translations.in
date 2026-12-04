@@ -1,79 +1,87 @@
 #!/usr/bin/env bash
+#
+# Rebuild the senaite.starter catalog and merge the overrides for the
+# senaite.core and plone domains into full catalogs.
+#
+# Works in the standalone buildout of this package (develop.cfg) and
+# when the package is developed inside a larger buildout that sets
+# buildout-root and project-dir itself.
 
-BASE=${buildout:buildout-root}
-I18N=$BASE/bin/i18ndude
+set -euo pipefail
 
-PROJECT_SRC=$BASE/src/senaite/starter
-LOCALES=$PROJECT_SRC/locales
+BASE="${buildout:buildout-root}"
+I18N="${buildout:bin-directory}/i18ndude"
 
-# we need to merge the senaite.po and plone.po for jarn.jsi18n usage
-SENAITE_SRC=$BASE/src/senaite.core
-SENAITE_LOCALES=$SENAITE_SRC/src/senaite/core/locales
+PROJECT_SRC="${buildout:project-dir}/src/senaite/starter"
+LOCALES="$PROJECT_SRC/locales"
 
-function die() {
-    echo "ERROR: $1"
+# The senaite.core and plone catalogs are merged with our overrides,
+# because jarn.jsi18n only loads one catalog per domain.
+SENAITE_LOCALES="$BASE/src/senaite.core/src/senaite/core/locales"
+
+WORKDIR="$(mktemp -d)"
+trap 'rm -rf "$WORKDIR"' EXIT
+
+die() {
+    echo "ERROR: $1" >&2
+    exit 1
 }
 
-# Check if we have i18n in place
-if test ! -x $I18N; then
-    echo "You must install i18ndude in your buildout: https://pypi.python.org/pypi/i18ndude"
-    echo "See https://github.com/collective/collective.developermanual/blob/master/source/i18n/localization.txt"
-    die "i18ndude not installed"
-fi
+# Language directories below $LOCALES, e.g. "de" or "pt_BR"
+languages() {
+    find "$LOCALES" -mindepth 1 -maxdepth 1 -type d -exec basename {} \;
+}
+
+# Overwrite the catalog of a domain with the one of senaite.core and
+# apply our override file on top
+merge_override() {
+    local domain="$1" lang="$2"
+    local messages="$LOCALES/$lang/LC_MESSAGES"
+    local upstream="$SENAITE_LOCALES/$lang/LC_MESSAGES/$domain.po"
+    local override="$messages/$domain-override.po"
+    local merged="$WORKDIR/$domain-$lang.po"
+
+    if [ ! -f "$upstream" ]; then
+        echo "No $domain catalog for $lang in senaite.core [SKIP]"
+        return
+    fi
+    if [ ! -f "$override" ]; then
+        cp "$upstream" "$messages/$domain.po"
+        return
+    fi
+    "$I18N" trmerge "$upstream" "$override" > "$merged"
+    mv "$merged" "$messages/$domain.po"
+}
+
+[ -x "$I18N" ] || die "i18ndude not found at $I18N, add it to the buildout"
+[ -d "$SENAITE_LOCALES" ] || die "$SENAITE_LOCALES does not exist"
 
 ################################################################################
-# PROCESSING senaite.starter DOMAIN
+# senaite.starter domain
 ################################################################################
 DOMAIN=senaite.starter
-echo "Processing Domain $DOMAIN"
-# Re-scan the source code for new strings and create a temporary $DOMAIN-tmp.pot
-$I18N rebuild-pot --pot $LOCALES/$DOMAIN-tmp.pot --exclude "build" --create $DOMAIN $PROJECT_SRC
-# Merge the manual translations of $DOMAIN-manual.pot into the temporary $DOMAIN-tmp.pot
-$I18N merge --pot $LOCALES/$DOMAIN-tmp.pot --merge $LOCALES/$DOMAIN-manual.pot
-# Merge the content translations of $DOMAIN-manual.pot into the temporary $DOMAIN-tmp.pot
-# $I18N merge --pot $LOCALES/$DOMAIN-tmp.pot --merge $LOCALES/$DOMAIN-content.pot
-# Overwrite the existing $DOMAIN.pot
-mv $LOCALES/$DOMAIN-tmp.pot $LOCALES/$DOMAIN.pot
-# Synchronize all .po files with the new $DOMAIN.pot
-$I18N sync --pot $LOCALES/$DOMAIN.pot $LOCALES/*/LC_MESSAGES/$DOMAIN.po
-echo "Processing Domain $DOMAIN [DONE]"
-
-################################################################################
-# PRECHECK
-################################################################################
-
-# Check if the $SENAITE_LOCALES directory exists
-if [ ! -d "$SENAITE_LOCALES" ]; then
-    echo "Directory $SENAITE_LOCALES does not exist. Exiting."
-    exit 1
+echo "Processing domain $DOMAIN"
+# Re-scan the source code for new strings
+"$I18N" rebuild-pot --pot "$WORKDIR/$DOMAIN.pot" --exclude "build" \
+    --create "$DOMAIN" "$PROJECT_SRC"
+# Merge the manual translations, if any
+if [ -f "$LOCALES/$DOMAIN-manual.pot" ]; then
+    "$I18N" merge --pot "$WORKDIR/$DOMAIN.pot" \
+        --merge "$LOCALES/$DOMAIN-manual.pot"
 fi
-
-################################################################################
-# PROCESSING SENAITE CORE DOMAIN
-################################################################################
-DOMAIN=senaite.core
-echo "Processing Domain $DOMAIN"
-for langdir in $(find $LOCALES -type d -depth 1); do
-    lang=$(basename $langdir)
-    echo "Processing language $lang for Domain $DOMAIN"
-    # always copy over the original language file
-    cp $SENAITE_LOCALES/$lang/LC_MESSAGES/$DOMAIN.po $LOCALES/$lang/LC_MESSAGES/$DOMAIN.po
-    # now apply the override file
-    $I18N trmerge $LOCALES/$lang/LC_MESSAGES/$DOMAIN.po $LOCALES/$lang/LC_MESSAGES/$DOMAIN-override.po > $DOMAIN-$lang-tmp.po
-    mv $DOMAIN-$lang-tmp.po $LOCALES/$lang/LC_MESSAGES/$DOMAIN.po
+mv "$WORKDIR/$DOMAIN.pot" "$LOCALES/$DOMAIN.pot"
+# Synchronize all .po files with the new pot
+for lang in $(languages); do
+    "$I18N" sync --pot "$LOCALES/$DOMAIN.pot" \
+        "$LOCALES/$lang/LC_MESSAGES/$DOMAIN.po"
 done
 
 ################################################################################
-# PROCESSING PLONE DOMAIN
+# senaite.core and plone domains
 ################################################################################
-DOMAIN=plone
-echo "Processing Domain $DOMAIN"
-for langdir in $(find $LOCALES -type d -depth 1); do
-    lang=$(basename $langdir)
-    echo "Processing language $lang for Domain $DOMAIN"
-    # always copy over the original language file
-    cp $SENAITE_LOCALES/$lang/LC_MESSAGES/$DOMAIN.po $LOCALES/$lang/LC_MESSAGES/$DOMAIN.po
-    # now apply the override file
-    $I18N trmerge $LOCALES/$lang/LC_MESSAGES/$DOMAIN.po $LOCALES/$lang/LC_MESSAGES/$DOMAIN-override.po > $DOMAIN-$lang-tmp.po
-    mv $DOMAIN-$lang-tmp.po $LOCALES/$lang/LC_MESSAGES/$DOMAIN.po
+for DOMAIN in senaite.core plone; do
+    echo "Processing domain $DOMAIN"
+    for lang in $(languages); do
+        merge_override "$DOMAIN" "$lang"
+    done
 done
